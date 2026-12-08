@@ -35,26 +35,41 @@ function finish(auto){if(!quiz)return;clearInterval(timer);let qz=quiz,details=q
 function clockFmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
 function retryWrong(id){$("scope").value="wrong";startQuiz(id)}function resetTest(){$("result").classList.add("hidden");$("setup").classList.remove("hidden");tab("test")}
 
+
+function renderAiMarkdown(source){
+ const escMd=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+ const inline=s=>s.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*]+)\*/g,"$1<em>$2</em>");
+ const lines=escMd(source).replace(/\r/g,"").split("\n");let out="",list="";
+ const close=()=>{if(list){out+="</"+list+">";list="";}};
+ for(const line of lines){const t=line.trim();if(!t){close();continue;}
+  if(/^---+$/.test(t)||/^\*\*\*+$/.test(t)){close();out+="<hr>";continue;}
+  const h=t.match(/^(#{1,4})\s+(.+)$/);if(h){close();const n=h[1].length;out+="<h"+n+">"+inline(h[2])+"</h"+n+">";continue;}
+  const ul=t.match(/^[-*+]\s+(.+)$/);if(ul){if(list!=="ul"){close();out+="<ul>";list="ul";}out+="<li>"+inline(ul[1])+"</li>";continue;}
+  const ol=t.match(/^\d+[.)]\s+(.+)$/);if(ol){if(list!=="ol"){close();out+="<ol>";list="ol";}out+="<li>"+inline(ol[1])+"</li>";continue;}
+  close();out+="<p>"+inline(t)+"</p>";
+ }
+ close();return out;
+}
 const _mytestFinish=finish;
 finish=function(auto){
  _mytestFinish(auto);
  const h=history[history.length-1],s=bank.find(x=>x.id===h?.setId);
  if(!h||!s)return;
  const old=document.getElementById("mytestAiFeedback");if(old)old.remove();
- const panel=document.createElement("section");panel.id="mytestAiFeedback";panel.className="card";panel.style.marginTop="14px";
+ const panel=document.createElement("section");panel.id="mytestAiFeedback";panel.className="card";panel.style.marginTop="14px";panel.style.maxWidth="100%";panel.style.minWidth="0";panel.style.overflow="hidden";
  const heading=document.createElement("h2");heading.textContent="AI Feedback & Explain";panel.appendChild(heading);
  const status=document.createElement("p");status.className="muted";status.textContent="Đang phân tích từng câu sai và tổng quan bài kiểm tra...";panel.appendChild(status);
- const answerBox=document.createElement("div");answerBox.style.whiteSpace="pre-wrap";answerBox.style.lineHeight="1.65";answerBox.style.overflowWrap="anywhere";panel.appendChild(answerBox);
+ const answerBox=document.createElement("div");answerBox.style.whiteSpace="pre-wrap";answerBox.style.lineHeight="1.65";answerBox.style.overflowWrap="anywhere";answerBox.style.maxWidth="100%";answerBox.style.minWidth="0";answerBox.style.wordBreak="break-word";panel.appendChild(answerBox);
  const chatTitle=document.createElement("h3");chatTitle.textContent="Hỏi thêm về bài kiểm tra";chatTitle.style.marginTop="20px";panel.appendChild(chatTitle);
  const chatLog=document.createElement("div");chatLog.style.whiteSpace="pre-wrap";chatLog.style.lineHeight="1.6";chatLog.style.marginBottom="10px";panel.appendChild(chatLog);
  const input=document.createElement("input");input.placeholder="Ví dụ: Giải thích kỹ hơn câu 3...";input.style.width="100%";panel.appendChild(input);
  const send=document.createElement("button");send.className="primary";send.textContent="Gửi câu hỏi";send.style.marginTop="8px";panel.appendChild(send);
  const result=document.getElementById("result");result.appendChild(panel);
  let chat=[];
- const addChat=(role,content)=>{const p=document.createElement("p");p.textContent=(role==="user"?"Bạn: ":"AI: ")+content;p.style.whiteSpace="pre-wrap";chatLog.appendChild(p);};
+ const addChat=(role,content)=>{const p=document.createElement("p");p.innerHTML="<strong>"+(role==="user"?"Bạn: ":"AI: ")+"</strong>"+renderAiMarkdown(content);p.style.overflowWrap="anywhere";chatLog.appendChild(p);};
  const call=async(payload)=>{const r=await fetch(API+"/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||("HTTP "+r.status));return d.answer||"";};
  const data={action:"analyse",documentText:s.documentText||"",overallResult:{score:h.score,correct:h.correct,total:h.total,elapsedSeconds:h.elapsed},questions:h.details||[]};
- call(data).then(answer=>{status.textContent="Phân tích hoàn tất.";answerBox.textContent=answer;}).catch(e=>{status.textContent="Không thể tạo AI Feedback: "+e.message+" Bạn có thể thử tải lại trang hoặc gửi câu hỏi sau.";});
+ call(data).then(answer=>{status.textContent="Phân tích hoàn tất.";answerBox.innerHTML=renderAiMarkdown(answer);}).catch(e=>{status.textContent="Không thể tạo AI Feedback: "+e.message+" Bạn có thể thử tải lại trang hoặc gửi câu hỏi sau.";});
  const sendChat=async()=>{const message=input.value.trim();if(!message)return;input.value="";send.disabled=true;addChat("user",message);chat.push({role:"user",content:message});try{const answer=await call({action:"chat",documentText:s.documentText||"",questions:h.details||[],chatHistory:chat,userMessage:message});chat.push({role:"assistant",content:answer});addChat("assistant",answer);}catch(e){addChat("assistant","Lỗi: "+e.message);}finally{send.disabled=false;}};
  send.onclick=sendChat;input.addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
 };
