@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local Wrangler development (never commit .dev.vars)
+OPENROUTER_API_KEY=sk-or-v1-replace-with-your-key
+AI_MODEL=google/gemini-2.0-flash-001
+AI_PROVIDER=openrouter
+ALLOWED_ORIGINS=*
+REQUEST_TIMEOUT_MS=45000
+MOCK_AI=false

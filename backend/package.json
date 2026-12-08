@@ -1,0 +1,12 @@
+{
+  "name": "mytest-ai-learning-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Cloudflare Worker + local Node.js backend for MyTest AI Learning",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:mock": "MOCK_AI=true node server.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}
