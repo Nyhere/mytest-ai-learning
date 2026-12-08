@@ -1,78 +1,449 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyTest ✿ Study Atelier</title><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><style>
-*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#172033;font:15px Inter,system-ui,Arial}header{background:white;border-bottom:1px solid #e5e9f0;padding:18px max(18px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:23px;font-weight:800}.brand span{color:#315fce}main{max-width:1100px;margin:25px auto;padding:0 16px}.tabs,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tab,button{border:1px solid #dfe4ec;border-radius:9px;padding:10px 14px;background:white;color:#273349;font:inherit;cursor:pointer}.tab.active,button.primary{background:#315fce;color:white;border-color:#315fce}button:disabled{opacity:.5}.card{background:white;border:1px solid #e5e9f0;border-radius:14px;padding:19px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}h2{font-size:18px;margin:0 0 12px}h3{font-size:16px}.muted{color:#6b7586;font-size:13px}label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}input,select{width:100%;padding:10px;border:1px solid #d6dce7;border-radius:8px;background:#fff;font:inherit}.drop{padding:28px;text-align:center;border:2px dashed #cbd4e2;border-radius:12px;background:#fafcff;cursor:pointer}.drop.over{background:#eff4ff;border-color:#315fce}.hidden{display:none!important}.stat,.item{border:1px solid #e5e9f0;border-radius:10px;padding:13px}.stat strong{display:block;font-size:25px;margin-top:5px}.item{margin:9px 0}.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{font-size:11px;background:#eff2f7;border-radius:20px;padding:4px 8px}.option{display:flex;gap:9px;padding:10px;border:1px solid #e5e9f0;border-radius:9px;margin:7px 0;cursor:pointer}.option input{width:auto}.option:has(input:checked){background:#f3f6ff;border-color:#315fce}.good{color:#16845b}.bad{color:#c34444}.progress{height:7px;background:#edf0f5;border-radius:8px;margin-top:10px}.progress div{height:100%;background:#315fce}.hidden{display:none!important}footer{text-align:center;color:#778195;font-size:12px;padding:30px}@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}main{margin:12px auto}.card{padding:14px}}
-:root{--ink:#302d49;--muted:#817c98;--pink:#e88eae;--pink-deep:#ce6f98;--lav:#9d91d8;--line:#eee6f1;--shadow:0 14px 38px rgba(110,83,135,.09)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 8% 8%,rgba(255,211,228,.5),transparent 31%),radial-gradient(ellipse at 92% 20%,rgba(220,215,255,.52),transparent 28%),#fbf8fd;color:var(--ink);font:15px/1.55 Inter,"Segoe UI",system-ui,sans-serif;min-height:100vh}body:before{content:"✿";position:fixed;left:2.2%;bottom:7%;font-size:34px;color:#e7a8c2;opacity:.25;pointer-events:none;z-index:-1}body:after{content:"✧";position:fixed;right:3%;top:18%;font-size:42px;color:#a99de2;opacity:.3;pointer-events:none;z-index:-1}header{position:sticky;top:0;z-index:20;background:rgba(255,250,253,.88);backdrop-filter:blur(18px);border-bottom:1px solid #efdfed;padding:13px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 5px 22px rgba(91,71,111,.045)}.brand{font-size:25px;font-weight:900;letter-spacing:-1px;color:#51466e}.brand span{color:var(--pink-deep)}.brand:before{content:"✿";font-size:20px;color:var(--pink);margin-right:8px}header .muted{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a8da8}main{max-width:1120px;margin:28px auto 50px;padding:0 18px}.hero{position:relative;overflow:hidden;isolation:isolate;min-height:190px;padding:30px 34px;margin:0 0 23px;border:1px solid #f0dce9;border-radius:25px;background:linear-gradient(112deg,#fff0f5 0%,#f8f0ff 52%,#eef4ff 100%);box-shadow:var(--shadow)}.hero:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;border-radius:50%;right:6%;top:-100px;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 70%)}.hero:after{content:"🌸  ✧  ♡";position:absolute;right:5%;bottom:24px;font-size:clamp(28px,5vw,52px);letter-spacing:10px;opacity:.72;transform:rotate(-7deg)}.hero-kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#c27699;margin-bottom:9px}.hero h1{font-size:clamp(25px,4vw,36px);line-height:1.15;letter-spacing:-1.2px;margin:0 0 9px;color:#51466e}.hero p{margin:0;max-width:600px;color:#82758f;font-size:14px}.tabs,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tab,button{border:1px solid #e9dfea;border-radius:12px;padding:10px 15px;background:#fff;color:#625975;font:inherit;font-weight:600;font-size:13px;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}.tab:hover,button:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(155,111,157,.12);border-color:#e5b8d0}.tab.active,button.primary{background:linear-gradient(120deg,#dc8eae,#a99bdf);color:white;border-color:transparent;box-shadow:0 6px 16px rgba(194,128,171,.2)}button:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}.card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}h2{font-size:19px;letter-spacing:-.35px;margin:0 0 13px;color:#554a70}h3{font-size:16px;color:#5c5075}.muted{color:var(--muted);font-size:13px}label{display:block;font-size:12px;font-weight:750;color:#716681;margin:12px 0 6px}input,select{width:100%;padding:11px 13px;border:1px solid #e8deeb;border-radius:11px;background:#fff;outline:none;color:var(--ink);font:inherit;transition:border-color .15s,box-shadow .15s}input:focus,select:focus{border-color:#c99bbf;box-shadow:0 0 0 3px rgba(216,157,192,.16)}.drop{padding:30px;text-align:center;border:2px dashed #e3bfd2;border-radius:17px;background:linear-gradient(135deg,#fff7fa,#faf7ff);cursor:pointer;color:#97758f;transition:.2s}.drop:before{content:"✧  ";font-size:20px;color:#d58eae}.drop.over{background:#f9edf8;border-color:#b69bdc}.hidden{display:none!important}.stat,.item{border:1px solid #eee5f0;border-radius:15px;padding:15px;background:linear-gradient(145deg,#fff,#fffafd)}.stat strong{display:block;font-size:27px;letter-spacing:-1px;margin-top:5px;color:#71639c}.item{margin:10px 0}.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.pill{font-size:11px;font-weight:750;color:#936d91;background:#f8edf5;border:1px solid #f1deea;border-radius:30px;padding:5px 10px}.option{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #eee5f0;border-radius:13px;margin:8px 0;cursor:pointer;background:#fff;transition:.16s}.option:hover{border-color:#d9b5d0;background:#fff9fc}.option input{width:auto;margin-top:3px;accent-color:#c77fa7}.option:has(input:checked){background:#fff1f7;border-color:#d99cbb;box-shadow:0 0 0 2px rgba(217,156,187,.1)}.good{color:#4e9d82}.bad{color:#cb7188}.progress{height:8px;background:#f1eaf3;border-radius:20px;margin-top:13px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#e69ab8,#a99cde);border-radius:20px;transition:width .25s}footer{text-align:center;color:#a39aaa;font-size:12px;padding:30px}#mytestAiFeedback{background:linear-gradient(145deg,#fff,#fff8fc);border-color:#efdce9}#mytestAiFeedback h2:before{content:"✧ ";color:#d68eae}#mytestAiFeedback h3{padding-top:12px;border-top:1px solid #f1e6ef}#mytestAiFeedback p{overflow-wrap:anywhere}#mytestAiFeedback ul,#mytestAiFeedback ol{padding-left:24px}#mytestAiFeedback li{margin:5px 0}#mytestAiFeedback code{background:#f5eef8;padding:2px 5px;border-radius:5px}#mytestAiFeedback hr{border:0;border-top:1px solid #eadde9;margin:18px 0}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}main{margin:16px auto}.card{padding:16px}.hero{padding:24px 21px}.hero:after{right:0;bottom:12px;font-size:28px;letter-spacing:4px;opacity:.5}header{position:relative}}@media(max-width:440px){.grid{grid-template-columns:1fr}.tabs{width:100%}.tab{flex:1;padding:9px 7px;font-size:12px}.hero h1{font-size:26px}}</style></head><body><header><div><div class="brand">My<span>Test</span></div><div class="muted">Personal study workspace</div></div><nav class="tabs"><button class="tab active" data-tab="home">Tổng quan</button><button class="tab" data-tab="bank">Question Bank</button><button class="tab" data-tab="test">Bài kiểm tra</button></nav></header><main><section class="hero"><div class="hero-kicker">✧ YOUR LITTLE STUDY SPACE ✧</div><h1>Make learning a little magical.</h1><p>Một góc học tập của riêng cậu — tạo câu hỏi, thử thách bản thân và tiến bộ từng ngày.</p></section>
-<section id="home" class="view"><div class="grid" id="stats"></div><div class="two"><div class="card"><h2>Tài liệu gần đây</h2><div id="recent"></div></div><div class="card"><h2>Tiến độ học tập</h2><div id="progressText" class="muted">Chưa có bài kiểm tra.</div></div></div></section>
-<section id="bank" class="view hidden"><div class="card"><h2>Thêm PDF vào Question Bank</h2><p class="muted">Chọn nhiều PDF hoặc kéo thả file vào khung. Văn bản được trích xuất ngay trong trình duyệt.</p><div class="drop" id="drop">Kéo thả PDF vào đây hoặc nhấn để chọn<input id="files" type="file" accept=".pdf,application/pdf" multiple hidden></div><div id="status" class="muted" style="margin-top:10px">Sẵn sàng.</div><div class="grid"><div><label>Môn học</label><input id="subject" placeholder="Ví dụ: Tin học"></div><div><label>Số câu tạo mỗi file</label><input id="makeCount" type="number" min="1" max="30" value="10"></div><div><label>Loại câu hỏi</label><select id="kind"><option value="mixed">Trộn</option><option value="mcq">Trắc nghiệm</option><option value="short">Trả lời ngắn</option></select></div><div><label>Độ khó</label><select id="difficulty"><option value="mixed">Hỗn hợp</option><option value="easy">Dễ</option><option value="medium">Trung bình</option><option value="hard">Khó</option></select></div></div><label>Ngôn ngữ</label><select id="language"><option value="same">Theo PDF</option><option value="vi">Tiếng Việt</option><option value="en">English</option></select><div class="row" style="margin-top:14px"><button class="primary" id="generate">Phân tích và thêm vào Question Bank</button><button id="import">Nhập bank JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></div>
-<div class="card"><div class="between"><div><h2>Question Bank</h2><div class="muted" id="bankInfo"></div></div><div class="row"><button id="export">Xuất file chia sẻ</button><button id="clear">Xoá toàn bộ</button></div></div><div id="sets"></div></div></section>
-<section id="test" class="view hidden"><div class="card" id="setup"><h2>Tạo bài kiểm tra</h2><label>Chọn tài liệu</label><select id="setSelect"></select><div class="grid"><div><label>Số câu ngẫu nhiên</label><input id="testCount" type="number" min="1" value="10"></div><div><label>Thời gian (phút, 0 = không giới hạn)</label><input id="minutes" type="number" min="0" value="15"></div><div><label>Xáo trộn thứ tự câu hỏi</label><select id="mixQuestions"><option value="yes">Có</option><option value="no">Không</option></select></div><div><label>Xáo trộn thứ tự đáp án</label><select id="mixAnswers"><option value="yes">Có</option><option value="no">Không</option></select></div><div><label>Bộ câu hỏi</label><select id="scope"><option value="all">Tất cả câu</option><option value="wrong">Chỉ câu sai gần nhất</option></select></div></div><button class="primary" id="start" style="margin-top:14px">Bắt đầu</button></div><div id="run" class="hidden"><div class="card"><div class="between"><div><b id="testName">Bài kiểm tra</b><div class="muted" id="counter"></div></div><div class="row"><span class="pill" id="clock">00:00</span><button class="primary" id="submit">Nộp bài</button></div></div><div class="progress"><div id="bar"></div></div></div><div id="questions"></div></div><div id="result" class="hidden"></div></section>
-</main><footer>MyTest · Dữ liệu được lưu trên trình duyệt này. Xuất Question Bank JSON để sao lưu hoặc chia sẻ.</footer>
-<script>
-pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const $=id=>document.getElementById(id),API="https://mytest-ai-api.nynek1147.workers.dev";
-let bank=JSON.parse(localStorage.getItem("mytest_bank_v2")||"[]"),history=JSON.parse(localStorage.getItem("mytest_history_v2")||"[]"),files=[],quiz=null,timer=null,startAt=0,limit=0;
-function save(){localStorage.setItem("mytest_bank_v2",JSON.stringify(bank));localStorage.setItem("mytest_history_v2",JSON.stringify(history));render()}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function tab(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==id));document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="test")fillSelect()}
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-function rnd(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function render(){let all=bank.flatMap(s=>s.questions),n=history.length,c=history.reduce((a,h)=>a+h.correct,0),t=history.reduce((a,h)=>a+h.total,0);$("stats").innerHTML=[["Bộ tài liệu",bank.length],["Tổng câu hỏi",all.length],["Bài đã làm",n],["Độ chính xác",t?Math.round(c/t)+"%":"—"]].map(x=>'<div class="stat"><span class="muted">'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join("");$("recent").innerHTML=bank.length?bank.map(s=>'<div class="item between"><div><b>'+esc(s.name)+'</b><div class="muted">'+s.questions.length+' câu · '+esc(s.subject)+'</div></div><button onclick="quick(\''+s.id+'\')">Ôn tập</button></div>').join(""):'<p class="muted">Chưa có PDF. Thêm tài liệu trong Question Bank.</p>';$("progressText").innerHTML=n?n+" bài đã làm<br><b class=good>"+c+" đúng</b> · <b class=bad>"+(t-c)+" sai</b><br>Điểm trung bình "+Math.round(history.reduce((a,h)=>a+h.score,0)/n)+"%":"Chưa có bài kiểm tra."; $("bankInfo").textContent=bank.length+" bộ · "+all.length+" câu hỏi";$("sets").innerHTML=bank.length?bank.map(s=>'<div class="item"><div class="between"><div><b>'+esc(s.name)+'</b><div class="muted">'+esc(s.subject)+' · '+s.questions.length+' câu</div></div><div class="row"><button onclick="quick(\''+s.id+'\')">Kiểm tra</button><button onclick="preview(\''+s.id+'\')">Xem câu</button><button onclick="removeSet(\''+s.id+'\')">Xoá</button></div></div><div id="pv'+s.id+'" class="hidden"></div></div>').join(""):'<p class="muted">Question Bank trống.</p>';fillSelect()}
-function fillSelect(){let s=$("setSelect"),old=s.value;s.innerHTML=bank.map(x=>'<option value="'+x.id+'">'+esc(x.name)+' ('+x.questions.length+')</option>').join("")||'<option value="">Chưa có dữ liệu</option>';if(bank.some(x=>x.id===old))s.value=old}
-function quick(id){tab("test");$("setSelect").value=id}
-function removeSet(id){if(confirm("Xoá bộ này?")){bank=bank.filter(x=>x.id!==id);save()}}
-function preview(id){let s=bank.find(x=>x.id===id),el=$("pv"+id);el.classList.toggle("hidden");el.innerHTML=el.classList.contains("hidden")?"":s.questions.map((q,i)=>'<div class="item"><b>'+(i+1)+". "+esc(q.text)+'</b><div class="muted">Đáp án được ẩn khi ôn tập.</div></div>').join("")}
-$("drop").onclick=()=>$("files").click();$("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("over")};$("drop").ondragleave=()=>$("drop").classList.remove("over");$("drop").ondrop=e=>{e.preventDefault();$("drop").classList.remove("over");addFiles(e.dataTransfer.files)};$("files").onchange=e=>addFiles(e.target.files);
-function addFiles(f){files.push(...[...f].filter(x=>x.type==="application/pdf"||x.name.toLowerCase().endsWith(".pdf")));$("status").textContent=files.length+" PDF đã chọn: "+files.map(x=>x.name).join(", ")}
-async function extract(f){let pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise,text="";for(let p=1;p<=pdf.numPages;p++){let page=await pdf.getPage(p),d=await page.getTextContent();text+="\n[Page "+p+"]\n"+d.items.map(x=>x.str||"").join(" ")}if(!text.trim())throw Error("Không có text chọn được (PDF scan cần OCR).");return text}
-$("generate").onclick=async()=>{let count=+$("makeCount").value;if(!files.length)return $("status").textContent="Chọn PDF trước.";if(count<1||count>30)return $("status").textContent="Số câu từ 1 đến 30.";let b=$("generate"),done=0;b.disabled=true;try{for(let f of files){$("status").textContent="Đang trích xuất "+f.name+"…";let text=await extract(f);$("status").textContent="Đang gửi "+f.name+" cho AI…";let ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),310000),r;try{r=await fetch(API+"/generate-questions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fileName:f.name,extractedText:text,subject:$("subject").value,count,questionType:$("kind").value,difficulty:$("difficulty").value,language:$("language").value}),signal:ctl.signal})}finally{clearTimeout(to)}let d=await r.json();if(!r.ok)throw Error(d.error||"HTTP "+r.status);let qs=(d.questions||[]).filter(q=>q.text&&q.answer);if(!qs.length)throw Error("AI không trả về danh sách câu hỏi hợp lệ.");bank.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name:f.name,subject:d.subject||$("subject").value||"General",documentText:text.slice(0,60000),questions:qs.map(q=>({text:q.text,type:q.type==="short"?"short":"mcq",options:q.options||[],answer:q.answer,explanation:q.explanation||"",source:q.source||f.name}))});save();done++}}catch(e){$("status").textContent="Đã thêm "+done+" file. Lỗi: "+(e.name==="AbortError"?"Quá 5 phút.":e.message)}finally{files=[];$("files").value="";b.disabled=false;if(done)$("status").textContent="Hoàn tất: "+done+" bộ PDF đã thêm vào Question Bank."}};
-$("export").onclick=()=>{let blob=new Blob([JSON.stringify({format:"MyTest",version:2,bank,history},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mytest-question-bank.json";a.click();URL.revokeObjectURL(a.href)};
-$("import").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text()),arr=Array.isArray(d)?d:d.bank;if(!Array.isArray(arr))throw Error("JSON không hợp lệ");arr.forEach(s=>{if(s.name&&Array.isArray(s.questions)){s.id=String(Date.now()+Math.random());bank.push(s)}});save();$("status").textContent="Đã nhập question bank."}catch(x){$("status").textContent=x.message}e.target.value=""};
-$("clear").onclick=()=>{if(confirm("Xoá toàn bộ Question Bank?")){bank=[];save()}};
-function wrongPool(s){let h=[...history].reverse().find(x=>x.setId===s.id);return h?h.wrongTexts||[]:[]}
-$("start").onclick=()=>startQuiz($("setSelect").value);function startQuiz(id){let s=bank.find(x=>x.id===id);if(!s)return;let pool=$("scope").value==="wrong"?s.questions.filter(q=>wrongPool(s).includes(q.text)):s.questions;if(!pool.length)return alert("Không có câu sai gần nhất.");let n=$("scope").value==="wrong"?pool.length:+$("testCount").value;if(!Number.isInteger(n)||n<1)return alert("Số câu không hợp lệ.");let arr=pool.length>n?rnd(pool).slice(0,n):[...pool];if($("mixQuestions").value==="yes")arr=rnd(arr);arr=arr.map(q=>{let copy={...q,options:[...(q.options||[])]};if(copy.type==="mcq"&&$("mixAnswers").value==="yes"&&copy.options.length>1){let correctIndex=String(copy.answer||"").toUpperCase().charCodeAt(0)-65;let pairs=copy.options.map((option,index)=>({option,index}));pairs=rnd(pairs);copy.options=pairs.map(x=>x.option);let newIndex=pairs.findIndex(x=>x.index===correctIndex);if(newIndex>=0)copy.answer=String.fromCharCode(65+newIndex);}return copy;});quiz={setId:id,qs:arr,answers:{}};startAt=Date.now();limit=+$("minutes").value*60;$("setup").classList.add("hidden");$("result").classList.add("hidden");$("run").classList.remove("hidden");$("testName").textContent=s.name;$("questions").innerHTML=arr.map((q,i)=>'<div class="card" id="q'+i+'"><div class="pill">Câu '+(i+1)+'/'+arr.length+'</div><h3>'+esc(q.text)+'</h3>'+(q.type==="mcq"?q.options.map((o,j)=>'<label class="option"><input type="radio" name="a'+i+'" value="'+String.fromCharCode(65+j)+'"><span><b>'+String.fromCharCode(65+j)+'.</b> '+esc(o)+'</span></label>').join(""):'<input class="short" placeholder="Nhập câu trả lời">')+'</div>').join("");$("questions").querySelectorAll("input[type=radio]").forEach(x=>x.onchange=()=>{let i=+x.closest(".card").id.slice(1);quiz.answers[i]=x.value});$("questions").querySelectorAll(".short").forEach((x,i)=>x.oninput=()=>quiz.answers[i]=x.value);clearInterval(timer);timer=setInterval(clock,1000);clock();window.scrollTo(0,0)}
-function clock(){if(!quiz)return;let elapsed=Math.floor((Date.now()-startAt)/1000),v=limit?Math.max(0,limit-elapsed):elapsed;$("clock").textContent=String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0");let answered=Object.values(quiz.answers).filter(x=>String(x).trim()).length;$("counter").textContent=answered+" / "+quiz.qs.length+" đã trả lời";$("bar").style.width=answered/quiz.qs.length*100+"%";if(limit&&v===0)finish(true)}
-$("submit").onclick=()=>finish(false);function norm(x){return String(x??"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ")}
-function finish(auto){if(!quiz)return;clearInterval(timer);let qz=quiz,details=qz.qs.map((q,i)=>({q,a:qz.answers[i]??"",ok:q.type==="mcq"?String(qz.answers[i]||"").toUpperCase()===String(q.answer).toUpperCase():norm(qz.answers[i])===norm(q.answer)})),correct=details.filter(x=>x.ok).length,total=details.length,wrongTexts=details.filter(x=>!x.ok).map(x=>x.q.text),elapsed=Math.floor((Date.now()-startAt)/1000),score=Math.round(correct/total*100);history.push({setId:qz.setId,correct,total,score,wrongTexts,elapsed,details:details.map(d=>({question:d.q.text,userAnswer:d.a,correctAnswer:d.q.answer,explanation:d.q.explanation||"",options:d.q.options||[],type:d.q.type,isCorrect:d.ok}))});save();quiz=null;$("run").classList.add("hidden");$("result").classList.remove("hidden");$("result").innerHTML='<div class="card"><div class="between"><h2>Kết quả '+score+'%</h2><span class="pill">Thời gian '+clockFmt(elapsed)+'</span></div><div class="grid"><div class="stat">Tổng câu<strong>'+total+'</strong></div><div class="stat">Đúng<strong class="good">'+correct+'</strong></div><div class="stat">Sai<strong class="bad">'+(total-correct)+'</strong></div><div class="stat">Điểm<strong>'+score+'%</strong></div></div><p class="muted">'+(auto?"Tự nộp khi hết giờ.":"Đã nộp bài.")+'</p><div class="row"><button class="primary" onclick="retryWrong(\''+qz.setId+'\')">Làm lại câu sai ('+(total-correct)+')</button><button onclick="resetTest()">Bài mới</button><button onclick="tab(\'home\')">Tổng quan</button></div></div><div class="card"><h2>Đáp án và giải thích</h2>'+details.map((d,i)=>'<div class="item"><div class="between"><b>'+(i+1)+'. '+esc(d.q.text)+'</b><b class="'+(d.ok?"good":"bad")+'">'+(d.ok?"Đúng":"Sai")+'</b></div><p class="muted">Bạn chọn: '+esc(d.a||"Chưa trả lời")+'</p><p><b>Đáp án:</b> '+esc(d.q.answer)+'</p><p class="muted">'+esc(d.q.explanation)+'</p></div>').join("")+'</div>';window.scrollTo(0,0)}
-function clockFmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
-function retryWrong(id){$("scope").value="wrong";startQuiz(id)}function resetTest(){$("result").classList.add("hidden");$("setup").classList.remove("hidden");tab("test")}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyTest AI Learning — Học tập & Luyện thi thông minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+</head>
+<body>
+  <div class="sakura-backdrop" aria-hidden="true">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+  </div>
 
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <div class="flex-gap">
+      <button id="mobileMenuBtn" class="btn btn-ghost btn-sm" aria-label="Menu">☰</button>
+      <strong>MyTest AI Learning</strong>
+    </div>
+    <button id="mobileLangBtn" class="btn btn-secondary btn-sm">VI / EN</button>
+  </header>
 
-function renderAiMarkdown(source){
- const escMd=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
- const inline=s=>s.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*]+)\*/g,"$1<em>$2</em>");
- const lines=escMd(source).replace(/\r/g,"").split("\n");let out="",list="";
- const close=()=>{if(list){out+="</"+list+">";list="";}};
- for(const line of lines){const t=line.trim();if(!t){close();continue;}
-  if(/^---+$/.test(t)||/^\*\*\*+$/.test(t)){close();out+="<hr>";continue;}
-  const h=t.match(/^(#{1,4})\s+(.+)$/);if(h){close();const n=h[1].length;out+="<h"+n+">"+inline(h[2])+"</h"+n+">";continue;}
-  const ul=t.match(/^[-*+]\s+(.+)$/);if(ul){if(list!=="ul"){close();out+="<ul>";list="ul";}out+="<li>"+inline(ul[1])+"</li>";continue;}
-  const ol=t.match(/^\d+[.)]\s+(.+)$/);if(ol){if(list!=="ol"){close();out+="<ol>";list="ol";}out+="<li>"+inline(ol[1])+"</li>";continue;}
-  close();out+="<p>"+inline(t)+"</p>";
- }
- close();return out;
-}
-const _mytestFinish=finish;
-finish=function(auto){
- _mytestFinish(auto);
- const h=history[history.length-1],s=bank.find(x=>x.id===h?.setId);
- if(!h||!s)return;
- const old=document.getElementById("mytestAiFeedback");if(old)old.remove();
- const panel=document.createElement("section");panel.id="mytestAiFeedback";panel.className="card";panel.style.marginTop="14px";panel.style.maxWidth="100%";panel.style.minWidth="0";panel.style.overflow="hidden";
- const heading=document.createElement("h2");heading.textContent="AI Feedback & Explain";panel.appendChild(heading);
- const status=document.createElement("p");status.className="muted";status.textContent="Đang phân tích từng câu sai và tổng quan bài kiểm tra...";panel.appendChild(status);
- const answerBox=document.createElement("div");answerBox.style.whiteSpace="pre-wrap";answerBox.style.lineHeight="1.65";answerBox.style.overflowWrap="anywhere";answerBox.style.maxWidth="100%";answerBox.style.minWidth="0";answerBox.style.wordBreak="break-word";panel.appendChild(answerBox);
- const chatTitle=document.createElement("h3");chatTitle.textContent="Hỏi thêm về bài kiểm tra";chatTitle.style.marginTop="20px";panel.appendChild(chatTitle);
- const chatLog=document.createElement("div");chatLog.style.whiteSpace="pre-wrap";chatLog.style.lineHeight="1.6";chatLog.style.marginBottom="10px";panel.appendChild(chatLog);
- const input=document.createElement("input");input.placeholder="Ví dụ: Giải thích kỹ hơn câu 3...";input.style.width="100%";panel.appendChild(input);
- const send=document.createElement("button");send.className="primary";send.textContent="Gửi câu hỏi";send.style.marginTop="8px";panel.appendChild(send);
- const result=document.getElementById("result");result.appendChild(panel);
- let chat=[];
- const addChat=(role,content)=>{const p=document.createElement("p");p.innerHTML="<strong>"+(role==="user"?"Bạn: ":"AI: ")+"</strong>"+renderAiMarkdown(content);p.style.overflowWrap="anywhere";chatLog.appendChild(p);};
- const call=async(payload)=>{const r=await fetch(API+"/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||("HTTP "+r.status));return d.answer||"";};
- const data={action:"analyse",documentText:s.documentText||"",overallResult:{score:h.score,correct:h.correct,total:h.total,elapsedSeconds:h.elapsed},questions:h.details||[]};
- call(data).then(answer=>{status.textContent="Phân tích hoàn tất.";answerBox.innerHTML=renderAiMarkdown(answer);}).catch(e=>{status.textContent="Không thể tạo AI Feedback: "+e.message+" Bạn có thể thử tải lại trang hoặc gửi câu hỏi sau.";});
- const sendChat=async()=>{const message=input.value.trim();if(!message)return;input.value="";send.disabled=true;addChat("user",message);chat.push({role:"user",content:message});try{const answer=await call({action:"chat",documentText:s.documentText||"",questions:h.details||[],chatHistory:chat,userMessage:message});chat.push({role:"assistant",content:answer});addChat("assistant",answer);}catch(e){addChat("assistant","Lỗi: "+e.message);}finally{send.disabled=false;}};
- send.onclick=sendChat;input.addEventListener("keydown",e=>{if(e.key==="Enter")sendChat();});
-};
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌸</div>
+        <div>
+          <h1 class="brand-title">MyTest AI</h1>
+          <p class="brand-sub" data-i18n="brandSub">Học tập & Luyện thi AI</p>
+        </div>
+      </div>
 
-render();
-</script></body></html>
+      <nav class="nav-list" aria-label="Main Navigation">
+        <button class="nav-item active" data-section="dashboard">
+          <span>🏠</span><span data-i18n="navDashboard">Tổng quan</span>
+        </button>
+        <button class="nav-item" data-section="upload">
+          <span>📄</span><span data-i18n="navUpload">Tải PDF</span>
+          <span id="navDocsCount" class="nav-badge">0</span>
+        </button>
+        <button class="nav-item" data-section="banks">
+          <span>📚</span><span data-i18n="navBanks">Ngân hàng câu hỏi</span>
+          <span id="navBanksCount" class="nav-badge">0</span>
+        </button>
+        <button class="nav-item" data-section="quiz-config">
+          <span>⚙️</span><span data-i18n="navQuizConfig">Cấu hình đề thi</span>
+        </button>
+        <button class="nav-item" data-section="exam">
+          <span>✍️</span><span data-i18n="navExam">Phòng thi</span>
+        </button>
+        <button class="nav-item" data-section="results">
+          <span>📊</span><span data-i18n="navResults">Kết quả & Thống kê</span>
+        </button>
+        <button class="nav-item" data-section="feedback">
+          <span>✨</span><span data-i18n="navFeedback">Phân tích AI</span>
+        </button>
+        <button class="nav-item" data-section="chat">
+          <span>💬</span><span data-i18n="navChat">Hỏi đáp AI</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="langToggleBtn" class="btn btn-ghost btn-sm">🌐 Tiếng Việt / English</button>
+        <button id="openSettingsBtn" class="btn btn-secondary btn-sm" data-i18n="settingsBtn">Cài đặt & Lưu trữ</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- 1. DASHBOARD -->
+      <section id="section-dashboard" class="section-view active">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title" data-i18n="dashTitle">Chào mừng trở lại MyTest 🌸</h2>
+            <p class="page-subtitle" data-i18n="dashSub">Biến tài liệu PDF của bạn thành bộ câu hỏi ôn tập thông minh với phản hồi AI cá nhân hóa.",</p>
+          </div>
+          <div class="flex-gap">
+            <button class="btn btn-primary" data-goto="upload">+ Tải PDF mới</button>
+            <button class="btn btn-secondary" data-i18n="dashSub" data-goto="quiz-config">Tạo bài thi</button>
+          </div>
+        </div>
+
+        <div class="grid-4 mb-3">
+          <div class="card stat-card">
+            <div class="stat-label" data-i18n="statBanks">Bộ câu hỏi</div>
+            <div id="statBanksVal" class="stat-value">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label" data-i18n="statQuestions">Tổng số câu hỏi</div>
+            <div id="statQuestionsVal" class="stat-value">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label" data-i18n="statExams">Bài đã làm</div>
+            <div id="statExamsVal" class="stat-value">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label" data-i18n="statAccuracy">Độ chính xác TB</div>
+            <div id="statAccuracyVal" class="stat-value">0%</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="flex-between mb-2">
+              <h3 style="margin:0;">📚 Dừ câu hỏi gần đây</h3>
+              <button class="btn btn-ghost btn-sm" data-goto="banks">Xem tất cả</button>
+            </div>
+            <div id="dashRecentBanks" class="muted">Chưa có bộ câu hỏi nào. Hãy taể lên một uệp PDF để bắt đầu!</div>
+          </div>
+
+          <div class="card card-lavender">
+            <div class="flex-between mb-2">
+              <h3 style="margin:0;">🔊 Lịch sử làm bài</h3>
+              <button class="btn btn-ghost btn-sm" data-goto="results">Xem chi tiết</button>
+            </div>
+            <div id="dashRecentExams" class="muted">Chưa có bài thi nào được hoàn thành.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PDF UPLOAD -->
+      <section id="section-upload" class="section-view">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title" data-i18n="uploadTitle">Tải lên tài lieu PDF</h2>
+            <p class="page-subtitle" data-i18n="uploadSub">Kéo thả nhiều tệp PDF giáo trình hoặc bài giảng để trích xuất nội dung và tạo câu hỏi.</p>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div id="pdfDropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload PDF">
+            <div style="font-size: 2.4rem; margin-bottom: 8px;">🌸📄</div>
+            <strong data-i18n="dropzoneText">Kéo thả tệp PDF vào đây hoặc nhấn để chọn tệp</strong>
+            <p class="muted mt-2" data-i18n="dropzoneHint">Hỗ trợ PDF tiếng Việt & tiếng Anh (tối đa 25 MB/tệp). Không tự động tạo câu hỏi nếu tệp lỗi hoặc là PDF scan.</p>
+            <input id="pdfFileInput" type="file" accept=".pdf,application/pdf" multiple hidden />
+          </div>
+
+          <div id="uploadFileList" class="file-list"></div>
+        </div>
+
+        <div class="card card-lavender">
+          <h3 style="margin-top:0;">✨ Tùy chọn tạo câu hỏi AI</h3>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label" for="genCountInput">Số câu hỏi (1–30)</label>
+              <input id="genCountInput" class="input" type="number" min="1" max="30" value="8" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="genTypeSelect">Lnại câu hỏi</label>
+              <select id="genTypeSelect" class="select">
+                <option value="both">Trắc nghiet (MCQ) + Tự luận ngắn</option>
+                <option value="mcq">Chỉ trắc nghiệm (4 đáp án A-D)</option>
+                <option value="short_answer">Chỉ tự luận ngắn</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="genLangSelect">Ngôn ngữ câu hỏi</label>
+              <select id="genLangSelect" class="select">
+                <option value="auto">Tự động theo tài liệu PDF</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+          </div>
+          <div id="genStatusAlert" class="alert alert-info" style="display:none;"></div>
+        </div>
+      </section>
+
+      <!-- 3. QUESTION BANK -->
+      <section id="section-banks" class="section-view">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title" data-i18n="banksTitle">Ngân hàng câu hỏi</h2>
+            <p class="page-subtitle" data-i18n="banksSub">Mỗi tài liệu PDF tạo một bộ câu hỏi riêng biệt, lưu trữ độc lập và có thể xuất/nhập JSON.</p>
+          </div>
+          <div class="flex-gap">
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              📥 Nhập JSON
+              <input id="importBankInput" type="file" accept=".json,application/json" hidden />
+            </label>
+            <button id="exportAllBanksBtn" class="btn btn-ghost">📤 Xuất tất cả JSON</button>
+          </div>
+        </div>
+
+        <div id="bankAlert" class="alert" style="display:none;"></div>
+        <div id="banksGrid" class="grid-2"></div>
+      </section>
+
+      <!-- 4. QUIZ CONFIGURATION -->
+      <section id="section-quiz-config" class="section-view">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title" data-i18n="configTitle">Cấu hình bài kiểm tra</h2>
+            <p class="page-subtitle" data-i18n="configSub">Tùy chỉnh số câu hỏi, thời gian làm bài và chế độ xáo trộn độc lập.</p>
+          </div>
+        </div>
+
+        <div class="card" style="max-width: 720px;">
+          <div class="form-group">
+            <label class="form-label" for="quizBankSelect">Chọn bộ câu hỏi</label>
+            <select id="quizBankSelect" class="select"></select>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="quizCountInput">Số lượng câu hỏi</label>
+              <input id="quizCountInput" class="input" type="number" min="1" value="10" />
+              <small id="quizAvailableHint" class="muted"></small>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="quizTimeInput">Thời gian làm bài (phút, 0 = không giới hạn)</label>
+              <input id="quizTimeInput" class="input" type="number" min="0" max="180" value="15" />
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <strong>Xáo trộn thứ tự câu hỏi</strong>
+              <div class="muted">Đổi ngẫu nhiên vị trí các câu hỏi trong đề thi.</div>
+            </div>
+            <input id="shuffleQuestionsToggle" type="checkbox" checked style="width:20px;height:20px;" />
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <strong>Xáo trộn thứ tự đáp án (A, B, C, D)</strong>
+              <div class="muted">Tự động ánh xạ lại đáp án đúng để chấm điểm chính xác 100%.</div>
+            </div>
+            <input id="shuffleOptionsToggle" type="checkbox" checked style="width:20px;height:20px;" />
+          </div>
+
+          <div id="quizConfigAlert" class="alert alert-warning" style="display:none;"></div>
+
+          <div class="mt-3">
+            <button id="startQuizBtn" class="btn btn-primary">🚀 Bắt đầu làm bài</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. EXAMINATION INTERFACE -->
+      <section id="section-exam" class="section-view">
+        <div id="examEmptyState" class="card">
+          <p class="muted">Chưa có bài kiểm tra nào đang diễn ra. Hãy chọn một bộ câu hỏi từ <strong>Ngân hàng câu hỏi</strong> hoặc <strong>Cấu hình đề thi</strong>.</p>
+          <button class="btn btn-primary" data-goto="quiz-config">Đi tới Cấu hình đề thi</button>
+        </div>
+
+        <div id="examActiveContainer" style="display:none;">
+          <div class="exam-topbar">
+            <div>
+              <strong id="examTitleLabel">Bài kiểm tra</strong>
+              <div id="examProgressText" class="muted">Câu 1 / 10</div>
+            </div>
+            <div class="flex-gap">
+              <span id="examTimerBadge" class="pill pill-sakura">⏱ 15:00</span>
+              <button id="submitExamBtn" class="btn btn-primary btn-sm">Nộp bài</button>
+            </div>
+            <div class="progress-bar-track">
+              <div id="examProgressBar" class="progress-bar-fill" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <div id="examQuestionDots" class="question-nav-dots"></div>
+
+          <div class="card">
+            <div class="flex-between mb-2">
+              <span id="examQuestionTypeBadge" class="pill pill-lavender">MCQ</span>
+              <span id="examQuestionTopic" class="muted"></span>
+            </div>
+            <h3 id="examQuestionText" style="margin-top:6px;"></h3>
+            <div id="examAnswerArea" class="mt-3"></div>
+
+            <div class="flex-between mt-4">
+              <button id="prevQuestionBtn" class="btn btn-ghost">← Câu trước</button>
+              <button id="nextQuestionBtn" class="btn btn-secondary">Câu tiếp theo →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. RESULTS AND STATISTICS -->
+      <section id="section-results" class="section-view">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title" data-i18n="resultsTitle">Kết quả & Thống kê</h2>
+            <p class="page-subtitle" data-i18n="resultsSub">Xem điểm số, rà soát từng câu trả lời và luyện lại các câu làm sai.</p>
+          </div>
+          <div class="flex-gap">
+            <button id="retryIncorrectBtn" class="btn btn-primary" style="display:none;">🔁 Làm lại các câu sai</button>
+            <button id="goToFeedbackBtn" class="btn btn-secondary" style="display:none;">✨ Xem Phân tích AI</button>
+          </div>
+        </div>
+
+        <div id="resultsEmptyState" class="card muted">
+          Chưa có kết quả bài thi nào. Hãy hoàn thành một bài kiểm tra để xem thống kê chi tiết.
+        </div>
+
+        <div id="resultsContent" style="display:none;">
+          <div class="grid-4 mb-3">
+            <div class="card stat-card">
+              <div class="stat-label">Điểm số</div>
+              <div id="resScoreVal" class="stat-value">0/10</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">Số câu đúng</div>
+              <div id="resCorrectVal" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">Số câu sai</div>
+              <div id="resIncorrectVal" class="stat-value">0</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">Độ chính xác / Thời gian</div>
+              <div id="resAccuracyTimeVal" class="stat-value">0%</div>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <h3 style="margin-top:0;">📝 Rà soát từng câu hỏi</h3>
+            <div id="resultsReviewList"></div>
+          </div>
+        </div>
+
+        <div class="card card-lavender">
+          <h3 style="margin-top:0;">📈 Lịch sử các lần làm bài</h3>
+          <div id="resultsHistoryList" class="muted">Chưa có lịch sử.</div>
+        </div>
+      </section>
+
+      <!-- 7. AI FEEDBACK AND EXPLANATION -->
+      <section id="section-feedback" class="section-view">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title" data-i18n="feedbackTitle">Phân tích AI 3 giai đoạn</h2>
+            <p class="page-subtitle" data-i18n="feedbackSub">Phân tích chi tiết từng câu sai, đánh giá tổng quan kiến thức và lộ trình ôn tập.</p>
+          </div>
+          <button id="refreshFeedbackBtn" class="btn btn-secondary" style="display:none;">🔄 Phân tích lại</button>
+        </div>
+
+        <div id="feedbackEmptyState" class="card muted">
+          Hoàn thành một bài kiểm tra để nhận phản hồi AI cá nhân hóa (tự động kích hoạt sau khi nộp bài).
+        </div>
+
+        <div id="feedbackLoading" class="alert alert-info" style="display:none;">
+          🌸 Gia sư AI đang phân tích bài làm của bạn và đối chiếu với tài liệu PDF gốc...
+        </div>
+
+        <div id="feedbackError" class="alert alert-danger" style="display:none;"></div>
+
+        <div id="feedbackContent" style="display:none;">
+          <div class="card mb-3">
+            <h3 style="margin-top:0;">🔍 Giai đoạn 1: Phân tích từng câu trả lời sai</h3>
+            <div id="feedbackStage1List"></div>
+          </div>
+
+          <div class="card card-lavender mb-3">
+            <h3 style="margin-top:0;">🧠 Giai đoạn 2: Đánh giá tổng quan & Lộ trình ôn tập</h3>
+            <div id="feedbackStage2Body"></div>
+          </div>
+
+          <div class="card">
+            <div class="flex-between mb-2">
+              <h3 style="margin:0;">💬 Giai đoạn 3: Hỏi đáp tiếp cùng Gia sư AI</h3>
+              <button class="btn btn-ghost btn-sm" data-goto="chat">Mở khung chat lớn</button>
+            </div>
+            <div id="feedbackInlineChatBox" class="chat-box"></div>
+            <div class="chat-input-row">
+              <input id="feedbackInlineChatInput" class="input" type="text" placeholder="Hỏi AI về câu sai, khái niệm chưa hiểu hoặc nội dung trong PDF..." />
+              <button id="feedbackInlineChatSend" class="btn btn-primary">Gửi</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. AI FOLLOW-UP CHAT -->
+      <section id="section-chat" class="section-view">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title" data-i18n="chatTitle">Trò chuyện với Gia sư AI</h2>
+            <p class="page-subtitle" data-i18n="chatSub">Đặt câu hỏi về bài làm, giải thích hoặc nội dung trong tài liệu PDF gốc.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="chatContextBanner" class="alert alert-info">
+            Chọn hoặc hoàn thành một bài thi để AI trả lời bám sát tài liệu PDF gốc và kết quả của bạn.
+          </div>
+          <div id="mainChatBox" class="chat-box" style="max-height: 500px;"></div>
+          <div class="chat-input-row">
+            <input id="mainChatInput" class="input" type="text" placeholder="Nhập câu hỏi của bạn..." />
+            <button id="mainChatSendBtn" class="btn btn-primary">Gửi câu hỏi</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Preview Question Bank Modal -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="flex-between mb-3">
+        <h3 id="previewModalTitle" style="margin:0;">Xem trước bộ câu hỏi</h3>
+        <button id="closePreviewModalBtn" class="btn btn-ghost btn-sm">✕ Đóng</button>
+      </div>
+      <div id="previewModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Settings & Storage Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="flex-between mb-3">
+        <h3 style="margin:0;">⚙️ Cài đặt hệ thống & Lưu trữ dữ liệu</h3>
+        <button id="closeSettingsModalBtn" class="btn btn-ghost btn-sm">✕ Đóng</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="apiBaseUrlInput">URL Backend API (Cloudflare Worker hoặc Local Server)</label>
+        <input id="apiBaseUrlInput" class="input" type="url" placeholder="https://mytest-ai-learning-api.your-subdomain.workers.dev" />
+        <small class="muted">API key OpenRouter được lưu an toàn trên Backend (Cloudflare Secret), tuyệt đối không lưu trên trình duyệt.</small>
+      </div>
+
+      <div class="flex-gap mb-3">
+        <button id="saveSettingsBtn" class="btn btn-primary btn-sm">Lưu cài đặt</button>
+        <button id="testBackendBtn" class="btn btn-secondary btn-sm">Kiểm tra kết nối (/health)</button>
+      </div>
+      <div id="settingsStatusAlert" class="alert" style="display:none;"></div>
+
+      <hr style="border:none;border-top:1px solid var(--border-soft);margin:18px 0;" />
+
+      <h4 style="margin-top:0;">💾 Nơi lưu trữ dữ liệu & Đồng bộ</h4>
+      <p class="muted">
+        Toàn bộ <strong>văn bản PDF trích xuất, ngân hàng câu hỏi, lịch sử bài thi và lịch sử chat AI</strong> được lưu cục bộ trong <strong>IndexedDB</strong> của trình duyệt (không giới hạn chặt như localStorage). Cài đặt nhẹ được lưu trong <code>localStorage</code>.
+        Dữ liệu hiện <strong>không tự động đồng bộ giữa các thiết bị</strong> — bạn có thể dùng tính năng <strong>Xuất / Nhập JSON</strong> ở mục Ngân hàng câu hỏi để sao lưu hoặc chuyển sang máy khác.
+      </p>
+      <button id="clearAllDataBtn" class="btn btn-danger btn-sm">🗑️ Xóa toàn bộ dữ liệu cục bộ</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
